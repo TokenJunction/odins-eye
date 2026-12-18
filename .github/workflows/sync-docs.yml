@@ -13,9 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch README and screenshot
         run: |
-          curl -fsSL https://odins-eye.valos.live/docs-readme.txt -o README.md
+          curl -fsSL https://odin.valos.live/docs-readme.txt -o README.md
           mkdir -p listing
-          curl -fsSL https://odins-eye.valos.live/screenshot-1280x800.png -o listing/screenshot-1280x800.png
+          curl -fsSL https://odin.valos.live/screenshot-1280x800.png -o listing/screenshot-1280x800.png
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
