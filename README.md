@@ -99,9 +99,9 @@ This package was not tested in Firefox yet.
 | `README.md` | This file. |
 | `PRIVACY.md` | The privacy statement. |
 | `LICENSE` | MIT License for the extension, page, docs and tools. |
-| `CONTRIBUTING.md` | Ground rules, test commands and release steps. |
+| `CONTRIBUTING.md` | Ground rules, build steps and manual checks. |
 | `CHANGELOG.md` | Version history; starts at 0.1.0. |
-| `package.json` | Test and build scripts, with `jsdom` for the popup tests. |
+| `package.json` | Build and package scripts. |
 | `.github/ISSUE_TEMPLATE/bug_report.yml` | GitHub issue form for bugs. |
 | `.github/ISSUE_TEMPLATE/feature_request.yml` | GitHub issue form for feature requests. |
 | `extension/manifest.json` | Manifest V3 package for Chrome and Edge. |
@@ -114,96 +114,27 @@ This package was not tested in Firefox yet.
 | `extension/icons/icon-32.png` | 32 px icon. |
 | `extension/icons/icon-48.png` | 48 px icon. |
 | `extension/icons/icon-128.png` | 128 px icon. |
-| `tests/link-cleaner.test.cjs` | Unit tests for the cleaner library. |
-| `tests/scanner-samples.test.cjs` | Reader tests on the five saved page samples. |
-| `tests/popup.test.cjs` | Popup tests in jsdom with a stub chrome API. |
-| `tests/package.test.cjs` | Manifest, privacy, package, docs and listing checks. |
-| `tests/fixtures/gemini-chat.html` | Saved sample: an AI chat answer with prose links. |
-| `tests/fixtures/news-article.html` | Saved sample: a news article with nav, share tools and body links. |
-| `tests/fixtures/link-list.html` | Saved sample: a card and list link page. |
-| `tests/fixtures/tracking-dupes.html` | Saved sample: tracking parameters, duplicates, junk and same-page anchors. |
-| `tests/fixtures/no-links.html` | Saved sample: a page with no usable links. |
 | `tools/build-icons.mjs` | Draws the four PNG icons from our own eye geometry. |
 | `tools/package.mjs` | Builds the Chrome/Edge zip and the Firefox variant zip. |
-| `tools/capture-screenshot.mjs` | Captures the 1280 x 800 store screenshot from the local test page. |
-| `tools/build-site-media.mjs` | Recaptures the product page popup, before/after screenshots and demo video with sound, poster and captions from the real extension. |
-| `listing/store-listings.md` | Listing draft for Chrome Web Store and Edge Add-ons. |
 | `listing/screenshot-1280x800.png` | Store screenshot: the real popup at 380 x 580 reading the local test page. |
 | `dist/odins-eye-0.1.0.zip` | Loadable package for Chrome and Edge. |
 | `dist/odins-eye-0.1.0-firefox.zip` | Firefox manifest variant of the same code. |
 
-## The link cleaner library
+## Build and package
 
-`extension/link-cleaner.js` is a small module that works in the extension page,
-the injected reader and Node. It uses only pure functions:
-
-`cleanUrl`, `cleanMailto`, `isTrackingParam`, `isUsefulMailto`, `isJunkUrl`,
-`isJunkText`, `isGenericText`, `looksLikeUrl`, `isSamePage`, `siteFromUrl`,
-`titleFromUrl`, `extractLinks`, `toUrlList`, `toMarkdown`, `toCsv`, `toJson`
-and `blockedPageReason`.
-
-`extractLinks(candidates, { pageUrl })` returns `{ found, kept, links }`, where
-each link is `{ title, url, site }`. It fails closed: no candidates, all junk
-or all blocked input returns `{ found: N, kept: 0, links: [] }`. It never
-creates a URL.
-
-## Tests and tools
-
-Run the tests from this folder:
-
-```
-npm install
-node --test tests/*.test.cjs
-```
-
-The five saved samples are local HTML pages built for these tests; no live site
-is fetched. Tests check:
-
-- the cleaner's URL rules, tracking removal, junk removal, de-duplication,
-  ranking, copy and download formats, and fail-closed behaviour;
-- every saved sample, including count found vs count kept, exact kept URLs and
-  titles, and the empty result on `no-links.html`;
-- the popup with jsdom: no scan before click, active-tab injection, counts,
-  rows, full URLs on hover, filter, select-all, copy buttons, CSV and JSON
-  downloads, blocked-page messages, empty state and the side panel button;
-- the package: manifest fields, the four icons, no remote code, no network API
-  in extension code, no personal details, README files list, listing summary,
-  screenshot size, zip contents, privacy statement and issue templates.
-
-Rebuild the icons and zips after changes:
+No build step is needed to run the extension. To rebuild the icons and both
+zips after a change:
 
 ```
 node tools/build-icons.mjs
 node tools/package.mjs
 ```
 
-Recapture the listing screenshot (needs Playwright's Chromium, installed with
-`npx playwright install chromium`):
-
-```
-node tools/capture-screenshot.mjs
-```
-
-The capture serves `tests/fixtures/gemini-chat.html` on `127.0.0.1`, loads a
-temporary copy of `extension/` whose only change is a localhost host permission
-for the harness tab, clicks **Scan this page** in the real popup page at
-380 x 580, and composes it with the test page into 1280 x 800. The shipped
-extension is not changed by the capture.
-
-`tools/build-site-media.mjs` recaptures the product page media from the real
-extension and the local fixtures. It needs Playwright Chromium, `ffmpeg` and
-`ffprobe`, and Piper with an English voice model.
-
-## Store submission (not submitted)
-
-Nothing has been submitted to any store, and no fee has been paid. The store
-listing draft and privacy answer are in
-[listing/store-listings.md](listing/store-listings.md).
-
-- **Chrome Web Store:** one-time US$5 developer registration fee, paid at
-  submission in the Chrome Web Store developer dashboard.
-- **Microsoft Edge Add-ons:** no registration fee; a Microsoft Partner Center
-  account is needed to publish.
+To load the extension by hand, open `chrome://extensions` or `edge://extensions`,
+turn on **Developer mode**, click **Load unpacked**, and pick the `extension/`
+folder. Open a page with links, click the Odin's Eye icon, then click **Scan this
+page**. Check the counts, filter, copy and download buttons, and the empty and
+blocked-page messages.
 
 ## Licence
 
