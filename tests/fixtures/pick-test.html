@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Token Junction LLC. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odin's Eye pick test page</title>
+  <style>
+    body { margin: 0; background: #f6f2e9; color: #1d1f25; font: 18px/1.55 Georgia, "Times New Roman", serif; }
+    main { max-width: 700px; margin: 0 auto; padding: 38px 28px 80px; }
+    h1 { margin: 0 0 22px; font-size: 32px; line-height: 1.1; }
+    p { margin: 0 0 18px; }
+    a { color: #725016; }
+    a:hover { color: #9a6b10; }
+    a.button-link { display: inline-block; padding: 12px 20px; border-radius: 999px; background: #d7b06a; color: #17120a; font-weight: 700; text-decoration: none; box-shadow: 0 2px 0 #a9823e; }
+    #image-link { display: inline-block; line-height: 0; border: 2px solid #c8bfae; border-radius: 10px; padding: 3px; background: #fff; }
+    #photo { display: block; width: 128px; height: 64px; border-radius: 6px; }
+    #plain { margin-top: 28px; padding: 16px 18px; border: 1px solid #cfc5b2; border-radius: 10px; background: #fffdf8; font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+    .spacer { height: 1500px; }
+    #far-link { display: inline-block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pick test page</h1>
+    <p><a id="normal-link" href="https://example.org/normal?utm_campaign=test&amp;gclid=xyz">Normal link to the guide</a></p>
+    <p><a id="styled-link" class="button-link" href="https://example.org/button?ref=home">Button styled link</a></p>
+    <p id="paragraph">A paragraph with <a id="inline-link" href="https://example.org/story?utm_source=feed&amp;fbclid=abc#part">a story link inside a paragraph</a> in it.</p>
+    <p><a id="image-link" href="https://example.org/photo"><img id="photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Crect width='128' height='64' fill='%232c3448'/%3E%3Ccircle cx='92' cy='22' r='10' fill='%23d7b06a'/%3E%3Cpath d='M0 54 L34 28 L58 46 L78 34 L128 58 L128 64 L0 64 Z' fill='%23788a72'/%3E%3C/svg%3E" width="128" height="64" alt=""></a></p>
+    <div id="plain">A plain block of text with no link.</div>
+    <div class="spacer" aria-hidden="true"></div>
+    <p><a id="far-link" href="https://example.org/far">A link far down the page</a></p>
+    <div class="spacer" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

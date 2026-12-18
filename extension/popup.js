@@ -2,8 +2,8 @@
 
 /*
  * Odin's Eye popup.
- * The popup never reads a page on its own. It injects the reader into the
- * active tab only after the person clicks "Scan this page".
+ * The popup never reads a page on its own. It injects the picker or the reader
+ * into the active tab only after the person clicks Pick links or Read all links.
  */
 
 (function () {
@@ -15,6 +15,7 @@
     const byId = function (id) { return document.getElementById(id); };
 
     const els = {
+      pick: byId('pick'),
       scan: byId('scan'),
       openPanel: byId('open-panel'),
       intro: byId('intro'),
@@ -37,7 +38,7 @@
       downloadJson: byId('download-json')
     };
 
-    if (!els.scan || !cleaner) return;
+    if (!els.scan || !els.pick || !cleaner) return;
 
     const state = {
       found: 0,
@@ -78,9 +79,12 @@
 
     function setBusy(busy) {
       state.busy = busy;
-      els.scan.disabled = busy;
-      els.scan.textContent = busy ? 'Reading this page…' : 'Scan this page';
-      els.scan.setAttribute('aria-busy', busy ? 'true' : 'false');
+      els.pick.disabled = !!busy;
+      els.scan.disabled = !!busy;
+      els.pick.textContent = busy === 'pick' ? 'Starting…' : 'Pick links on this page';
+      els.scan.textContent = busy === 'scan' ? 'Reading this page…' : 'Read all links';
+      els.pick.setAttribute('aria-busy', busy === 'pick' ? 'true' : 'false');
+      els.scan.setAttribute('aria-busy', busy === 'scan' ? 'true' : 'false');
     }
 
     function safeHref(url) {
@@ -322,25 +326,67 @@
       }
     }
 
-    async function runScan() {
-      if (state.busy) return;
-      setNote('');
-      hideMessage();
+    async function usableTab() {
       const tab = await activeTab();
       if (!tab || typeof tab.id !== 'number') {
         showMessage("Odin's Eye cannot read this tab. Open a normal web page and try again.", 'blocked');
-        return;
+        return null;
       }
       const blocked = cleaner.blockedPageReason(tab.url || '');
       if (blocked) {
         showMessage(blocked, 'blocked');
-        return;
+        return null;
       }
       if (!api.scripting || typeof api.scripting.executeScript !== 'function') {
         showMessage("Odin's Eye cannot read pages in this browser window.", 'error');
-        return;
+        return null;
       }
-      setBusy(true);
+      return tab;
+    }
+
+    async function runPick() {
+      if (state.busy) return;
+      setNote('');
+      hideMessage();
+      const tab = await usableTab();
+      if (!tab) return;
+      setBusy('pick');
+      els.intro.hidden = true;
+      els.results.hidden = true;
+      els.message.hidden = false;
+      els.message.dataset.kind = 'loading';
+      els.messageText.textContent = 'Turning on pick mode…';
+      try {
+        await api.scripting.executeScript({
+          target: { tabId: tab.id },
+          files: ['link-cleaner.js', 'picker.js']
+        });
+        const injected = await api.scripting.executeScript({
+          target: { tabId: tab.id },
+          func: function () {
+            if (!globalThis.OdinsEyePicker) return false;
+            globalThis.OdinsEyePicker.start();
+            return true;
+          }
+        });
+        const ok = !!(injected && injected[0] && injected[0].result);
+        if (!ok) throw new Error('picker-not-ready');
+        els.message.dataset.kind = 'info';
+        els.messageText.textContent = "Pick mode is on. Click a link on the page. It lands in a card feed. Press Esc or right click to stop. You never leave the page.";
+      } catch (error) {
+        showMessage("Odin's Eye cannot turn on pick mode on this page. Some sites, browser pages and stores block extensions. Reload the page and try again.", 'error');
+      } finally {
+        setBusy(null);
+      }
+    }
+
+    async function runScan() {
+      if (state.busy) return;
+      setNote('');
+      hideMessage();
+      const tab = await usableTab();
+      if (!tab) return;
+      setBusy('scan');
       els.intro.hidden = true;
       els.results.hidden = true;
       els.message.hidden = false;
@@ -368,7 +414,7 @@
       } catch (error) {
         showMessage("Odin's Eye cannot read this page. Some sites, browser pages and stores block extensions. Reload the tab and try again.", 'error');
       } finally {
-        setBusy(false);
+        setBusy(null);
       }
     }
 
@@ -389,6 +435,7 @@
       if (canOpen) els.openPanel.addEventListener('click', openSidePanel);
     }
 
+    els.pick.addEventListener('click', runPick);
     els.scan.addEventListener('click', runScan);
     els.filter.addEventListener('input', function () {
       state.query = els.filter.value.trim().toLowerCase();

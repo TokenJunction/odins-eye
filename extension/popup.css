@@ -127,6 +127,30 @@ button:disabled {
 
 .primary:disabled { opacity: 0.65; }
 
+.secondary {
+  width: 100%;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--panel-raised);
+}
+
+.secondary:disabled { opacity: 0.55; }
+
+.intro-note {
+  margin-top: 7px !important;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
 .testing {
   margin: 0;
   text-align: center;
