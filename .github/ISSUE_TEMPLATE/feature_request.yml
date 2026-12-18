@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a clear improvement for Odin's Eye.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Odin's Eye stays small, local and click-only. Requests that add network calls, analytics, accounts or broad permissions will not be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and permissions
+      description: Does it need new data, storage or browser permissions? If yes, say why.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+    validations:
+      required: false

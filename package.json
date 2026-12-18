@@ -1,0 +1,11 @@
+{
+  "name": "odins-eye",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pull the article links out of any page. Clean, ranked and ready to copy. Runs only in your browser.",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node tools/build-icons.mjs",
+    "package": "node tools/package.mjs"
+  }
+}
