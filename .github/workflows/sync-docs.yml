@@ -1,0 +1,24 @@
+name: Sync docs from the live page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch README and screenshot
+        run: |
+          curl -fsSL https://odins-eye.valos.live/README.md -o README.md
+          mkdir -p listing
+          curl -fsSL https://odins-eye.valos.live/screenshot-1280x800.png -o listing/screenshot-1280x800.png
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md listing/screenshot-1280x800.png
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "docs: sync README and screenshot"; git push; fi
