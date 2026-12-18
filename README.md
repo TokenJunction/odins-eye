@@ -47,7 +47,6 @@ ValhallaOS™ by Token Junction™.
 ## Install for Chrome and Edge
 
 One click: [download odins-eye-0.1.0.zip](https://github.com/TokenJunction/odins-eye/releases/download/v0.1.0/odins-eye-0.1.0.zip).
-The package is also in [dist/odins-eye-0.1.0.zip](dist/odins-eye-0.1.0.zip).
 It holds the extension files with `manifest.json` at the root of the zip.
 
 1. Unzip the file into a new folder, for example `odins-eye`. Open the folder
@@ -65,9 +64,9 @@ without unzipping anything.
 
 ### Firefox
 
-A Firefox manifest variant of the same code is in
-[dist/odins-eye-0.1.0-firefox.zip](dist/odins-eye-0.1.0-firefox.zip) and on the
-[release page](https://github.com/TokenJunction/odins-eye/releases/tag/v0.1.0).
+A Firefox manifest variant of the same code is on the
+[release page](https://github.com/TokenJunction/odins-eye/releases/tag/v0.1.0)
+([direct download](https://github.com/TokenJunction/odins-eye/releases/download/v0.1.0/odins-eye-0.1.0-firefox.zip)).
 It drops the `sidePanel` permission and `side_panel` entry and adds a Gecko
 add-on id. In Firefox, open `about:debugging#/runtime/this-firefox`, choose
 **Load Temporary Add-on**, and pick `manifest.json` inside the unzipped folder.
@@ -117,8 +116,6 @@ This package was not tested in Firefox yet.
 | `tools/build-icons.mjs` | Draws the four PNG icons from our own eye geometry. |
 | `tools/package.mjs` | Builds the Chrome/Edge zip and the Firefox variant zip. |
 | `listing/screenshot-1280x800.png` | Store screenshot: the real popup at 380 x 580 reading the local test page. |
-| `dist/odins-eye-0.1.0.zip` | Loadable package for Chrome and Edge. |
-| `dist/odins-eye-0.1.0-firefox.zip` | Firefox manifest variant of the same code. |
 
 ## Build and package
 
@@ -129,6 +126,11 @@ zips after a change:
 node tools/build-icons.mjs
 node tools/package.mjs
 ```
+
+`node tools/package.mjs` writes `dist/odins-eye-0.1.0.zip` and
+`dist/odins-eye-0.1.0-firefox.zip`. The release workflow builds the same two
+zips and attaches them to each GitHub Release, so the `dist/` folder is not
+committed to this repository.
 
 To load the extension by hand, open `chrome://extensions` or `edge://extensions`,
 turn on **Developer mode**, click **Load unpacked**, and pick the `extension/`
